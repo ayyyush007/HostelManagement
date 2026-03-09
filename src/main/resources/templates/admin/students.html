@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Students</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #020617;
+            border-radius: 12px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            color: #94a3b8;
+        }
+
+        tr {
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .paid {
+            background: #16a34a;
+        }
+
+        .unpaid {
+            background: #dc2626;
+        }
+
+        .actions a, .actions button {
+            margin: 0 6px;
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .edit { color: #facc15; }
+        .assign { color: #22c55e; }
+        .delete { color: #f87171; }
+
+        .alert-error {
+            background: #7f1d1d;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .alert-success {
+            background: #14532d;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>🎓 Students</h2>
+
+    <!-- ALERTS -->
+    <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+    <div th:if="${success}" class="alert-success" th:text="${success}"></div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Room</th>
+            <th>Fee Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="s : ${students}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.name}"></td>
+
+            <td>
+                <span th:if="${s.room != null}"
+                      th:text="${s.room.roomNumber}"></span>
+                <span th:if="${s.room == null}"
+                      style="color:#94a3b8;">Not Assigned</span>
+            </td>
+
+            <td>
+                <span th:if="${feeStatusMap[s.id]}"
+                      class="badge unpaid">UNPAID</span>
+                <span th:if="${!feeStatusMap[s.id]}"
+                      class="badge paid">PAID</span>
+            </td>
+
+            <td class="actions">
+                <a th:href="@{/admin/students/edit/{id}(id=${s.id})}"
+                   class="edit">Edit</a>
+
+                <a th:href="@{/admin/students/{id}/assign-room(id=${s.id})}"
+                   class="assign">Assign Room</a>
+
+                <form th:action="@{/admin/students/delete/{id}(id=${s.id})}"
+                      method="post"
+                      style="display:inline;"
+                      onsubmit="return confirm('Delete student?')">
+                    <button type="submit" class="delete">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

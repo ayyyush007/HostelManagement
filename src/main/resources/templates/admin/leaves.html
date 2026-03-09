@@ -1,0 +1,28 @@
+<table border="1">
+    <tr>
+        <th>Student</th>
+        <th>Dates</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="l : ${leaves}">
+        <td th:text="${l.student.name}"></td>
+        <td th:text="${l.fromDate + ' → ' + l.toDate}"></td>
+        <td th:text="${l.reason}"></td>
+        <td th:text="${l.status}"></td>
+
+        <td>
+            <form th:action="@{/admin/leaves/{id}/status(id=${l.id})}" method="post">
+                <select name="status">
+                    <option th:each="s : ${statuses}"
+                            th:value="${s}"
+                            th:text="${s}">
+                    </option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+</table>

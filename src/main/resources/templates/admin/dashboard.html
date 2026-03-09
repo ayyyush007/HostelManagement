@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: #020617;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .sidebar a,
+        .sidebar button {
+            display: block;
+            color: #cbd5f5;
+            text-decoration: none;
+            margin: 12px 0;
+            padding: 8px;
+            border-radius: 6px;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar button:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* Stats cards */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #020617;
+            padding: 16px;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        /* Chart section */
+        .chart-wrapper {
+            width: 60%;
+            height: 360px;
+            background: #020617;
+            padding: 16px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>ADMIN</h2>
+
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/students}">Students</a>
+        <a th:href="@{/admin/rooms}">Rooms</a>
+        <a th:href="@{/admin/fees}">Fees</a>
+        <a th:href="@{/admin/complaints}">Complaints</a>
+        <a th:href="@{/admin/attendance}">Attendance</a>
+        <a th:href="@{/admin/leaves}">Leaves</a>
+
+        <!-- ✅ FIXED LOGOUT (POST, NO 404) -->
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h1>Welcome Ayush 👋</h1>
+
+        <!-- STAT CARDS -->
+        <div class="stats">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p th:text="${totalStudents}">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Rooms</h3>
+                <p th:text="${totalRooms}">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Occupied Rooms</h3>
+                <p th:text="${occupiedRooms}">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Fully Filled Rooms</h3>
+                <p th:text="${fullyFilledRooms}">0</p>
+            </div>
+        </div>
+
+        <!-- TEXT SUMMARY -->
+        <p>Total Rooms: <span th:text="${totalRooms}"></span></p>
+        <p>Occupied Rooms: <span th:text="${occupiedRooms}"></span></p>
+        <p>Fully Filled Rooms: <span th:text="${fullyFilledRooms}"></span></p>
+        <p>Total Students: <span th:text="${totalStudents}"></span></p>
+
+        <!-- CHART -->
+        <div class="chart-wrapper">
+            <canvas id="roomChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<!-- ✅ SAFE CHART LOGIC -->
+<script th:inline="javascript">
+    const totalRooms = /*[[${totalRooms}]]*/ 0;
+    const occupiedRooms = /*[[${occupiedRooms}]]*/ 0;
+    const fullyFilledRooms = /*[[${fullyFilledRooms}]]*/ 0;
+
+    const availableRooms = totalRooms - fullyFilledRooms;
+
+    const ctx = document.getElementById('roomChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Occupied Rooms', 'Available Rooms', 'Fully Filled Rooms'],
+            datasets: [{
+                label: 'Rooms',
+                data: [occupiedRooms, availableRooms, fullyFilledRooms],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    precision: 0
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+<h2>My Complaints</h2>
+<a href="/student/complaints/new">Raise Complaint</a>
+
+<ul>
+  <li th:each="c : ${complaints}">
+    <b th:text="${c.title}"></b> -
+    <span th:text="${c.status}"></span>
+  </li>
+</ul>

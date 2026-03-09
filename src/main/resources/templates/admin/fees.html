@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Fees</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: #020617;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            max-width: 800px;
+        }
+
+        select, input {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #3b82f6;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #f87171;
+            margin-top: 12px;
+        }
+
+        .success {
+            color: #22c55e;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💰 Fees</h2>
+
+    <form th:action="@{/admin/fees/assign}" method="post">
+
+        <div class="card">
+
+            <!-- STUDENT -->
+            <select name="studentId" required>
+                <option value="">Select Student</option>
+                <option th:each="s : ${students}"
+                        th:value="${s.id}"
+                        th:text="${s.name}">
+                </option>
+            </select>
+
+            <!-- FEE PLAN -->
+            <select name="feePlanId" required>
+                <option value="">Select Fee Plan</option>
+                <option th:each="fp : ${feePlans}"
+                        th:value="${fp.id}"
+                        th:text="${fp.name}">
+                </option>
+            </select>
+
+            <!-- AMOUNT -->
+            <input type="number"
+                   name="amount"
+                   placeholder="Amount"
+                   required />
+
+            <button type="submit">Assign Fee</button>
+        </div>
+    </form>
+
+    <p th:if="${error}" th:text="${error}" class="error"></p>
+    <p th:if="${success}" th:text="${success}" class="success"></p>
+
+</div>
+
+</body>
+</html>

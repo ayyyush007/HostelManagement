@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Room</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 60px auto;
+            background: #020617;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #cbd5f5;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            background: #1e293b;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background: #22c55e;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #cbd5f5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>➕ Add Room</h2>
+
+    <form th:action="@{/admin/rooms/save}"
+          method="post"
+          th:object="${room}">
+
+        <label>Room Number</label>
+        <input type="text" th:field="*{roomNumber}" required>
+
+        <label>Capacity</label>
+        <input type="number" th:field="*{capacity}" min="1" required>
+
+        <!-- occupiedBeds NOT asked from user -->
+
+        <button type="submit">Save Room</button>
+    </form>
+
+    <a th:href="@{/admin/rooms}" class="back">⬅ Back to Rooms</a>
+
+</div>
+
+</body>
+</html>

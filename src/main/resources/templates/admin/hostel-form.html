@@ -1,0 +1,12 @@
+<h2>Create Hostel</h2>
+
+<form th:action="@{/admin/hostels}" th:object="${hostel}" method="post">
+
+    <label>Name</label><br>
+    <input type="text" th:field="*{name}"/><br><br>
+
+    <label>Location</label><br>
+    <input type="text" th:field="*{location}"/><br><br>
+
+    <button type="submit">Save</button>
+</form>

@@ -1,0 +1,7 @@
+<h2>My Fees</h2>
+<ul>
+  <li th:each="f : ${fees}">
+    <span th:text="${f.feePlan.name}"></span> :
+    Balance = <span th:text="${f.balance}"></span>
+  </li>
+</ul>

@@ -1,0 +1,20 @@
+<h2>All Complaints</h2>
+
+<table border="1">
+<tr>
+  <th>Student</th><th>Title</th><th>Status</th><th>Action</th>
+</tr>
+<tr th:each="c : ${complaints}">
+  <td th:text="${c.student.name}"></td>
+  <td th:text="${c.title}"></td>
+  <td th:text="${c.status}"></td>
+  <td>
+    <form th:action="@{/admin/complaints/{id}/status(id=${c.id})}" method="post">
+      <select name="status">
+        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+      </select>
+      <button>Update</button>
+    </form>
+  </td>
+</tr>
+</table>

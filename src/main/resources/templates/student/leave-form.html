@@ -1,0 +1,12 @@
+<form th:action="@{/student/leaves}" method="post">
+    <label>From:</label>
+    <input type="date" name="fromDate"/><br/>
+
+    <label>To:</label>
+    <input type="date" name="toDate"/><br/>
+
+    <label>Reason:</label>
+    <textarea name="reason"></textarea><br/>
+
+    <button type="submit">Submit</button>
+</form>

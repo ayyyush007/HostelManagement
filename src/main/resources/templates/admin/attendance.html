@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+
+<h2>Mark Attendance</h2>
+
+<form th:action="@{/admin/attendance/save}" method="post">
+
+    <label>Student</label>
+    <select name="studentId" required>
+        <option value="">-- Select Student --</option>
+        <option th:each="s : ${students}"
+                th:value="${s.id}"
+                th:text="${s.name}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <br><br>
+
+    <label>Status</label>
+    <select name="present">
+        <option value="true">Present</option>
+        <option value="false">Absent</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Save Attendance</button>
+</form>
+
+<hr>
+
+<h3>Attendance Records</h3>
+<table border="1">
+    <tr>
+        <th>Student</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+    <tr th:each="a : ${attendanceList}">
+        <td th:text="${a.student.name}"></td>
+        <td th:text="${a.date}"></td>
+        <td th:text="${a.present ? 'Present' : 'Absent'}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

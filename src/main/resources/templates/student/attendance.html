@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Attendance</title>
+</head>
+<body>
+
+<h2>My Attendance</h2>
+
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="a : ${records}">
+        <td th:text="${a.date}"></td>
+        <td th:text="${a.present ? 'Present' : 'Absent'}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

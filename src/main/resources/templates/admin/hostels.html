@@ -1,0 +1,10 @@
+<h2>Hostels</h2>
+
+<a href="/admin/hostels/new">Add Hostel</a>
+
+<ul>
+    <li th:each="h : ${hostels}">
+        <span th:text="${h.name}"></span> -
+        <span th:text="${h.location}"></span>
+    </li>
+</ul>

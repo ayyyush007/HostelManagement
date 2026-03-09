@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Assign Room</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 60px auto;
+            background: #020617;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #22c55e;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #cbd5f5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🏠 Assign Room</h2>
+
+    <form th:action="@{/admin/students/{id}/assign-room(id=${student.id})}" method="post">
+
+        <select name="roomId" required>
+            <option value="">-- Select Room --</option>
+            <option th:each="r : ${rooms}"
+                    th:value="${r.id}"
+                    th:text="${r.roomNumber}">
+            </option>
+        </select>
+
+        <button type="submit">Assign Room</button>
+    </form>
+
+    <a th:href="@{/admin/students}" class="back">⬅ Back</a>
+
+</div>
+
+</body>
+</html>

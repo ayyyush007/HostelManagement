@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rooms</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-back {
+            background: #1e293b;
+            color: #cbd5f5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #020617;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #020617;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        tr {
+            border-bottom: 1px solid #1e293b;
+        }
+
+        tr:hover {
+            background: #020617;
+        }
+
+        .full {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .available {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .actions a {
+            color: #f87171;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <h2>🏠 Rooms</h2>
+
+        <div>
+            <a th:href="@{/admin/rooms/new}" class="btn btn-add">+ Add Room</a>
+            <a th:href="@{/admin/dashboard}" class="btn btn-back">⬅ Dashboard</a>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Room Number</th>
+            <th>Capacity</th>
+            <th>Occupied</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="r : ${rooms}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.roomNumber}"></td>
+            <td th:text="${r.capacity}"></td>
+
+            <td th:text="${@roomService.getOccupiedBeds(r.id)}"></td>
+
+            <td>
+                <span th:if="${@roomService.getOccupiedBeds(r.id) >= r.capacity}"
+                      class="full">FULL</span>
+                <span th:if="${@roomService.getOccupiedBeds(r.id) < r.capacity}"
+                      class="available">AVAILABLE</span>
+            </td>
+
+            <td class="actions">
+                <a th:href="@{/admin/rooms/{id}/delete(id=${r.id})}"
+                   onclick="return confirm('Delete this room?')">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

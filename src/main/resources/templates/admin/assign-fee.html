@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Assign Fee</title>
+</head>
+<body>
+
+<h2>Assign Fee</h2>
+
+<p>
+    Student:
+    <b th:text="${student.name}"></b>
+    
+</p>
+<p th:if="${error}" style="color:#f87171;" th:text="${error}"></p>
+<p th:if="${success}" style="color:#22c55e;" th:text="${success}"></p>
+
+<form th:action="@{/admin/fees/assign}" method="post">
+
+    <input type="hidden" name="studentId"
+           th:value="${student.id}">
+
+    <label>Month:</label><br>
+    <input type="month" name="month" required><br><br>
+
+    <label>Amount:</label><br>
+    <input type="number" name="amount" required><br><br>
+
+    <button type="submit">Assign Fee</button>
+</form>
+
+<br>
+<a th:href="@{/admin/students}">⬅ Back</a>
+
+</body>
+</html>
